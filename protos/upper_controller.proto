@@ -1,0 +1,90 @@
+syntax = "proto3";
+
+package lrc.upper_controller;
+
+import "google/protobuf/empty.proto";
+
+message EffectorPosition {
+    repeated float left = 1;
+    repeated float right = 2;
+}
+
+message EndPose {
+    repeated float left = 1;
+    repeated float right = 2;
+}
+
+message ArmPosition {
+    repeated float left = 1;
+    repeated float right = 2;
+}
+
+message NeckPose {
+    repeated float neck = 1;
+}
+
+message WaistPose {
+    repeated float waist = 1;
+}
+
+message EndPayload {
+    EndPose end = 1;
+    EffectorPosition effector = 2;
+}
+
+message ArmPayload {
+    ArmPosition arm = 1;
+    EffectorPosition effector = 2;
+}
+
+message Config {
+    int32 incharge = 1;
+    int32 filter_level = 2;
+    int32 arm_mode = 3;
+    int32 digit_mode = 4;
+    int32 neck_mode = 5;
+    int32 waist_mode = 6;
+    int32 arm_circles = 7 ;
+}
+
+// 1️⃣ Arm 控制流命令包
+message ArmCommand {
+    ArmPayload arm = 1;
+    NeckPose neck = 2;
+    WaistPose waist = 3;
+}
+
+// 2️⃣ End 控制流命令包
+message EndCommand {
+    EndPayload end = 1;
+    NeckPose neck = 2;
+    WaistPose waist = 3;
+}
+
+// Arm 控制流数据包
+message ArmStreamPacket {
+    oneof payload {
+        Config config = 1;        // 一次性初始化配置
+        ArmCommand cmdPacket = 2; // 流式命令
+    }
+}
+
+// End 控制流数据包
+message EndStreamPacket {
+    oneof payload {
+        Config config = 1;        // 一次性初始化配置
+        EndCommand cmdPacket = 2; // 流式命令
+    }
+}
+
+service UpperController {
+    rpc sendEndAction(EndPayload) returns (google.protobuf.Empty);
+    rpc sendArmAction(ArmPayload) returns (google.protobuf.Empty);
+    rpc setConfig(Config) returns (google.protobuf.Empty);
+    rpc setNeckPose(NeckPose) returns (google.protobuf.Empty);
+    rpc setWaistPose(WaistPose) returns (google.protobuf.Empty);
+
+    // ---- 流式控制接口 ----
+    rpc streamArmControl(stream ArmStreamPacket) returns (google.protobuf.Empty);
+    rpc streamEndControl(stream EndStreamPacket) returns (google.protobuf.Empty);
+}

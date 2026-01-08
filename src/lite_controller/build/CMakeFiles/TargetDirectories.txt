@@ -1,0 +1,8 @@
+/home/byz/下载/lite/lite_run/src/lite_controller/build/CMakeFiles/lrc.lite_controller.dir
+/home/byz/下载/lite/lite_run/src/lite_controller/build/CMakeFiles/body_controller.dir
+/home/byz/下载/lite/lite_run/src/lite_controller/build/CMakeFiles/edit_cache.dir
+/home/byz/下载/lite/lite_run/src/lite_controller/build/CMakeFiles/rebuild_cache.dir
+/home/byz/下载/lite/lite_run/src/lite_controller/build/CMakeFiles/list_install_components.dir
+/home/byz/下载/lite/lite_run/src/lite_controller/build/CMakeFiles/install.dir
+/home/byz/下载/lite/lite_run/src/lite_controller/build/CMakeFiles/install/local.dir
+/home/byz/下载/lite/lite_run/src/lite_controller/build/CMakeFiles/install/strip.dir

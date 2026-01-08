@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+package lrc.lite_controller;
+
+import "google/protobuf/empty.proto";
+
+// ========== Chassis Controller Messages ==========
+message Descartes {
+    float x = 1;
+    float y = 2;
+    float z = 3;
+}
+
+message Command {
+    Descartes linear = 1;   
+    Descartes angular = 2;  
+}
+
+// ========== Upper Controller Messages ==========
+message EffectorPosition {
+    repeated float left = 1;
+    repeated float right = 2;
+}
+
+message EndPose {
+    repeated float left = 1;
+    repeated float right = 2;
+}
+
+message NeckPose {
+    repeated float neck = 1;
+}
+
+message WaistPose {
+    repeated float waist = 1;
+}
+
+message EndPayload {
+    EndPose end = 1;
+    EffectorPosition effector = 2;
+}
+
+
+message Config {
+    int32 enable = 1;
+    int32 disable = 2;
+}
+
+message Signal {
+    int32 reset = 1;
+}
+
+message EndCommand {
+    EndPayload end = 1;
+    NeckPose neck = 2;
+    WaistPose waist = 3;
+}
+
+// End 控制流数据包
+message EndStreamPacket {
+    oneof payload {
+        Config config = 1;        // 一次性初始化配置
+        EndCommand cmdPacket = 2; // 流式命令
+    }
+}
+
+// ========== Services ==========
+service LiteController {
+    // ---- Chassis Controller Methods ----
+    rpc sendCommand(Command) returns (google.protobuf.Empty);
+    // ---- Upper Controller Methods ----
+    rpc sendEndAction(EndPayload) returns (google.protobuf.Empty);
+    rpc setConfig(Config) returns (google.protobuf.Empty);
+    rpc setReset(Signal) returns (google.protobuf.Empty);
+    rpc setNeckPose(NeckPose) returns (google.protobuf.Empty);
+    rpc setWaistPose(WaistPose) returns (google.protobuf.Empty);
+
+    // ---- 流式控制接口 ----
+    rpc sendCommands(stream Command) returns (google.protobuf.Empty);
+    rpc sendEndCommands(stream EndStreamPacket) returns (google.protobuf.Empty);
+}
+

@@ -1,0 +1,2 @@
+# Hashes of file build rules.
+d3412c319d75ddede9f735d708cfb4b6 lite_controller.pb.cc

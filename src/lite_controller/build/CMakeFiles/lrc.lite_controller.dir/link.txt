@@ -1,0 +1,2 @@
+/usr/bin/ar qc liblrc.lite_controller.a CMakeFiles/lrc.lite_controller.dir/lite_controller.grpc.pb.cc.o CMakeFiles/lrc.lite_controller.dir/lite_controller.pb.cc.o
+/usr/bin/ranlib liblrc.lite_controller.a

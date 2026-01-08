@@ -1,0 +1,185 @@
+[general]
+robot_sn = "RBT-001"
+remote_sn = "CTRL-001"
+robot_series = "LoongPro"
+version = "3.0.0"
+
+
+# =========================
+# Hardware - Cameras
+# =========================
+[[hardware.cameras]]
+sn = "123456"
+name = "head"
+color_fps = 30
+color_topic = "/camera/head/color"
+color_compressed = true
+depth_enable = true
+depth_fps = 30
+depth_topic = "/camera/head/depth"
+depth_compressed = false
+
+[[hardware.cameras]]
+sn = "654321"
+name = "left_hand"
+color_fps = 30
+color_topic = "/camera/left_hand/color"
+color_compressed = true
+depth_enable = false
+depth_fps = 30
+depth_topic = "/camera/left_hand/depth"
+depth_compressed = false
+
+[[hardware.cameras]]
+sn = "789012"
+name = "right_hand"
+color_fps = 30
+color_topic = "/camera/right_hand/color"
+color_compressed = true
+depth_enable = false
+depth_fps = 30
+depth_topic = "/camera/right_hand/depth"
+depth_compressed = false
+
+
+# =========================
+# Hardware - joint
+# =========================
+[hardware.joint]
+left_leg = 6
+right_leg = 6
+left_arm = 7
+right_arm = 7
+waist = 3
+neck = 2
+left_hand = 6
+right_hand = 6
+
+
+# =========================
+# Hardware - audio
+# =========================
+[hardware.audio]
+alsa_playback_device = ""
+alsa_record_device = "hw:1,0"
+pulseaudio_playback_device = "alsa_output.usb-Jieli_Technology_UACDemoV1.0_1120040804060316-00.analog-stereo"
+pulseaudio_record_device = ""
+
+
+# =========================
+# Robot Head Configuration
+# =========================
+[hardware.head]
+type = "perception"
+[hardware.head.perception]
+dual_optical = { ip = "192.168.1.10", port = 8000 }
+temperature = { ip = "192.168.1.11", port = 8001 }
+smoke = { ip = "192.168.1.12", port = 8002 }
+[hardware.head.sentinel]
+dual_optical = { ip = "192.168.1.20", port = 8100 }
+laser_range = { ip = "192.168.1.21", port = 8101 }
+acoustic = { ip = "192.168.1.22", port = 8102 }
+
+
+# =========================
+# ROS2 Topics
+# =========================
+[perception.topics]
+pvt_state = { topic = "/driver_state", fps = 30 }
+sys_state = { topic = "/sysmon_state", fps = 30 }
+pvt = { topic = "/driver_pvt", fps = 30 }
+end = { topic = "/end_pos", fps = 30 }
+battery = { topic = "/battery_level", fps = 30 }  #todo 
+
+
+# =========================
+# resources path
+# =========================
+[perception.resources]
+action = "asset/resource/action"
+audio = "asset/resource/audio"
+map = "asset/resource/map"
+act = "asset/resource/model/act"
+onnx = "asset/resource/model/onnx"
+yolo = "asset/resource/model/yolo"
+
+
+# =========================
+# Grpc Services
+# =========================
+[services.walkie_talkie]
+ip = "192.168.2.11"
+port = 9001
+
+[services.cctv]
+ip = "192.168.1.201"
+port = 50051
+
+[services.av_transport]
+ip = "192.168.1.200"
+port = 50052
+ffmpeg_host = "192.168.1.200"
+webrtc_host = "192.168.1.200"
+
+[services.upper_controller]
+ip = "192.168.1.200"
+port = 50053
+
+[services.lite_controller]
+ip = "192.168.1.200"
+port = 50060
+
+[services.gps_navigation]
+ip = "192.168.1.200"
+port = 50049
+
+[services.chassis_controller]
+ip = "192.168.1.200"
+port = 50055
+
+[services.navigation]
+ip = "192.168.1.200"
+port = 50056
+
+[services.facial_expression]
+ip = "192.168.1.200"
+port = 50057
+
+[services.skill_manager]
+ip = "192.168.1.200"
+port = 50058
+
+[services.feedback]
+ip = "192.168.1.200"
+port = 50059
+
+
+# =========================
+# sampler config
+# =========================
+[sampler]
+ws_port = 18780
+storage_root = "/tmp/sampler_ros2_bags"
+preview_period = 0.2
+
+
+# =========================
+# rtc config
+# =========================
+[[rtc.coturn]]
+server = "turn:user:GNU@139.224.20.15:3478"
+[[rtc.coturn]]
+server = "turn:user:GNU@106.12.81.90:3478"
+
+[[rtc.stun]]
+server = "stun:stun.cloudflare.com:3478"
+[[rtc.stun]]
+server = "stun:stun.l.google.com:19302"
+
+[rtc.signaling]
+ip = "139.224.20.154"
+port = 8661
+
+[rtc.mqtt]
+ip = "106.12.81.90"
+port = 1883

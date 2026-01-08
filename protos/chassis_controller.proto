@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package lrc.chassis_controller;
+
+import "google/protobuf/empty.proto";
+
+message Descartes {
+    float x = 1;
+    float y = 2;
+    float z = 3;
+}
+
+
+message Command {
+    Descartes linear = 1;   
+    Descartes angular = 2;  
+    int32 tap = 3;
+    float zOff = 4;
+}
+
+service ChassisController {
+    rpc sendCommand(Command) returns (google.protobuf.Empty);
+    rpc sendCommands(stream Command) returns (google.protobuf.Empty);
+}
